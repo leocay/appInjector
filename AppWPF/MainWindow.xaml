@@ -1,0 +1,105 @@
+﻿<Window
+    x:Class="AppWPF.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:AppWPF"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="MainWindow"
+    Width="800"
+    Height="450"
+    mc:Ignorable="d">
+
+    <Grid Margin="10">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <!--  PID  -->
+        <TextBlock VerticalAlignment="Center" Text="PID:" />
+        <TextBox
+            x:Name="TxtPid"
+            Grid.Column="1"
+            Margin="6,0"
+            VerticalAlignment="Center" />
+        <Button
+            Grid.Column="2"
+            Margin="6,0"
+            Click="BtnCheckBitness_Click"
+            Content="Detect Bitness" />
+
+        <!--  DLL path  -->
+        <TextBlock
+            Grid.Row="1"
+            VerticalAlignment="Center"
+            Text="DLL path:" />
+        <TextBox
+            x:Name="TxtDll"
+            Grid.Row="1"
+            Grid.Column="1"
+            Margin="6,4"
+            VerticalAlignment="Center" />
+        <Button
+            Grid.Row="1"
+            Grid.Column="2"
+            Margin="6,4"
+            Click="BtnBrowse_Click"
+            Content="Browse..." />
+
+        <!--  Actions  -->
+        <StackPanel
+            Grid.Row="2"
+            Grid.ColumnSpan="3"
+            Margin="0,6"
+            Orientation="Horizontal">
+            <Button
+                x:Name="BtnInject"
+                Width="120"
+                Margin="0,0,8,0"
+                Click="BtnInject_Click"
+                Content="Inject DLL" />
+            <Button
+                x:Name="BtnPressC"
+                Width="140"
+                Margin="0,0,8,0"
+                Click="BtnPressC_Click"
+                Content="Press C (hook)" />
+            <Button
+                x:Name="BtnPressCWait"
+                Width="200"
+                Click="BtnInjectAndPressC_Click"
+                Content="Inject + Wait + Press C" />
+        </StackPanel>
+
+        <!--  Log  -->
+        <TextBox
+            x:Name="TxtLog"
+            Grid.Row="3"
+            Grid.ColumnSpan="3"
+            Margin="0,6"
+            AcceptsReturn="True"
+            FontFamily="Consolas"
+            FontSize="12"
+            IsReadOnly="True"
+            TextWrapping="NoWrap"
+            VerticalScrollBarVisibility="Auto" />
+
+        <!--  Footer  -->
+        <TextBlock
+            Grid.Row="4"
+            Grid.ColumnSpan="3"
+            Margin="0,6,0,0"
+            Opacity="0.7"
+            Text="Tip: DLL phải tạo Named Event Global\IL_PressC_PID (đã có sẵn trong InputLoggerDLL). App không cần active cửa sổ game." />
+    </Grid>
+
+</Window>
